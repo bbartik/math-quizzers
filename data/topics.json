@@ -8,6 +8,14 @@
     "available": true
   },
   {
+    "id": "fractions",
+    "title": "Fractions",
+    "emoji": "🍕",
+    "description": "Multiplying and dividing fractions and mixed numbers.",
+    "file": "data/fractions.json",
+    "available": true
+  },
+  {
     "id": "geometry",
     "title": "Geometry",
     "emoji": "📐",

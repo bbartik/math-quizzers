@@ -1,0 +1,263 @@
+{
+  "id": "fractions",
+  "title": "Fractions: Multiply & Divide",
+  "prettyFractions": true,
+  "simplest": true,
+  "keys": ["/", "−"],
+  "units": [
+    { "id": "mult", "name": "Multiplying Fractions" },
+    { "id": "div", "name": "Dividing Fractions" },
+    { "id": "mixed", "name": "Mixed Numbers" },
+    { "id": "word", "name": "Word Problems" }
+  ],
+  "questions": [
+    {
+      "id": "mult-01", "unit": "mult", "type": "fill",
+      "prompt": "2/3 × 3/4 = ?",
+      "answer": ["1/2"], "placeholder": "Simplest form, like 3/4",
+      "hint": "Multiply the tops, multiply the bottoms, then simplify.",
+      "explanation": "2 × 3 = 6 on top and 3 × 4 = 12 on the bottom: 6/12, which simplifies to 1/2."
+    },
+    {
+      "id": "mult-02", "unit": "mult", "type": "fill",
+      "prompt": "1/5 × 2/7 = ?",
+      "answer": ["2/35"], "placeholder": "Simplest form, like 3/4",
+      "hint": "Top × top, bottom × bottom.",
+      "explanation": "1 × 2 = 2 and 5 × 7 = 35, so 2/35."
+    },
+    {
+      "id": "mult-03", "unit": "mult", "type": "mc",
+      "prompt": "3/8 × 4 = ?",
+      "choices": ["1 1/2", "3/32", "7/8", "12/32"], "answer": 0,
+      "hint": "Write 4 as 4/1.",
+      "explanation": "3/8 × 4/1 = 12/8 = 3/2 = 1 1/2."
+    },
+    {
+      "id": "mult-04", "unit": "mult", "type": "fill",
+      "prompt": "5/6 × 3/10 = ?",
+      "answer": ["1/4"], "placeholder": "Simplest form, like 3/4",
+      "hint": "Cross-simplify first: 5 and 10 share a 5, and 3 and 6 share a 3.",
+      "explanation": "After cross-simplifying it's 1/2 × 1/2 = 1/4. (Or 15/60 = 1/4.)"
+    },
+    {
+      "id": "mult-05", "unit": "mult", "type": "mc",
+      "prompt": "4/9 × 3/8 = ?",
+      "choices": ["1/6", "7/17", "12/17", "1/3"], "answer": 0,
+      "hint": "Cross-simplify: 4 and 8 share a 4, and 3 and 9 share a 3.",
+      "explanation": "That leaves 1/3 × 1/2 = 1/6. (Or 12/72 = 1/6.)"
+    },
+    {
+      "id": "mult-06", "unit": "mult", "type": "fill",
+      "prompt": "2/5 × 5/2 = ?",
+      "answer": ["1"],
+      "hint": "Notice the second fraction is the first one flipped.",
+      "explanation": "10/10 = 1. A number times its reciprocal is always 1."
+    },
+    {
+      "id": "mult-07", "unit": "mult", "type": "mc",
+      "prompt": "Without working it out: is 3/4 × 2/5 more or less than 3/4?",
+      "choices": ["Less than 3/4", "More than 3/4", "Equal to 3/4", "You can't tell"], "answer": 0,
+      "hint": "Is 2/5 more or less than 1?",
+      "explanation": "Multiplying by a fraction less than 1 gives a smaller answer. (It's 3/10.)"
+    },
+    {
+      "id": "mult-08", "unit": "mult", "type": "fill",
+      "prompt": "7/10 × 5/14 = ?",
+      "answer": ["1/4"], "placeholder": "Simplest form, like 3/4",
+      "hint": "7 and 14 share a 7; 5 and 10 share a 5.",
+      "explanation": "Cross-simplify to 1/2 × 1/2 = 1/4. (Or 35/140 = 1/4.)"
+    },
+    {
+      "id": "mult-09", "unit": "mult", "type": "fill",
+      "prompt": "What is 2/3 of 18?",
+      "answer": ["12"],
+      "hint": "“Of” means multiply. Find 1/3 of 18 first.",
+      "explanation": "1/3 of 18 is 6, so 2/3 of 18 is 12."
+    },
+
+    {
+      "id": "div-01", "unit": "div", "type": "fill",
+      "prompt": "1/2 ÷ 1/4 = ?",
+      "answer": ["2"],
+      "hint": "How many quarters fit in a half? Or: keep, change, flip.",
+      "explanation": "1/2 × 4/1 = 4/2 = 2. Two quarters make a half."
+    },
+    {
+      "id": "div-02", "unit": "div", "type": "fill",
+      "prompt": "3/4 ÷ 2/3 = ?",
+      "answer": ["9/8", "1 1/8"], "display": "9/8 (or 1 1/8)",
+      "placeholder": "Like 5/4 or 1 1/4",
+      "hint": "Keep 3/4, change ÷ to ×, flip 2/3 to 3/2.",
+      "explanation": "3/4 × 3/2 = 9/8, which is the same as 1 1/8."
+    },
+    {
+      "id": "div-03", "unit": "div", "type": "mc",
+      "prompt": "What is the reciprocal of 5/7?",
+      "choices": ["7/5", "−5/7", "1/7", "35"], "answer": 0,
+      "hint": "Flip it upside down.",
+      "explanation": "The reciprocal swaps top and bottom: 7/5. (5/7 × 7/5 = 1.)"
+    },
+    {
+      "id": "div-04", "unit": "div", "type": "mc",
+      "prompt": "Which is the same as 2/3 ÷ 4/5?",
+      "choices": ["2/3 × 5/4", "3/2 × 4/5", "2/3 × 4/5", "3/2 × 5/4"], "answer": 0,
+      "hint": "Keep the first fraction, flip only the second one.",
+      "explanation": "Keep 2/3, change ÷ to ×, flip 4/5 to 5/4: 2/3 × 5/4."
+    },
+    {
+      "id": "div-05", "unit": "div", "type": "fill",
+      "prompt": "5/6 ÷ 5 = ?",
+      "answer": ["1/6"], "placeholder": "Simplest form, like 3/4",
+      "hint": "Dividing by 5 is the same as multiplying by 1/5.",
+      "explanation": "5/6 × 1/5 = 5/30 = 1/6."
+    },
+    {
+      "id": "div-06", "unit": "div", "type": "fill",
+      "prompt": "6 ÷ 2/3 = ?",
+      "answer": ["9"],
+      "hint": "Write 6 as 6/1, then flip 2/3.",
+      "explanation": "6/1 × 3/2 = 18/2 = 9."
+    },
+    {
+      "id": "div-07", "unit": "div", "type": "fill",
+      "prompt": "4/9 ÷ 2/3 = ?",
+      "answer": ["2/3"], "placeholder": "Simplest form, like 3/4",
+      "hint": "4/9 × 3/2, then simplify.",
+      "explanation": "4/9 × 3/2 = 12/18 = 2/3."
+    },
+    {
+      "id": "div-08", "unit": "div", "type": "mc",
+      "prompt": "7/8 ÷ 7/8 = ?",
+      "choices": ["1", "49/64", "0", "64/49"], "answer": 0,
+      "hint": "What do you get when you divide any number (except 0) by itself?",
+      "explanation": "Any nonzero number divided by itself is 1. (7/8 × 8/7 = 1.)"
+    },
+    {
+      "id": "div-09", "unit": "div", "type": "fill",
+      "prompt": "3/10 ÷ 3/5 = ?",
+      "answer": ["1/2"], "placeholder": "Simplest form, like 3/4",
+      "hint": "3/10 × 5/3",
+      "explanation": "3/10 × 5/3 = 15/30 = 1/2."
+    },
+
+    {
+      "id": "mixed-01", "unit": "mixed", "type": "mc",
+      "prompt": "Write 2 1/3 as an improper fraction.",
+      "choices": ["7/3", "6/3", "5/3", "3/7"], "answer": 0,
+      "hint": "Whole number × bottom, plus the top.",
+      "explanation": "2 × 3 + 1 = 7, so 7/3."
+    },
+    {
+      "id": "mixed-02", "unit": "mixed", "type": "fill",
+      "prompt": "1 1/2 × 2/3 = ?",
+      "answer": ["1"],
+      "hint": "Change 1 1/2 to an improper fraction first.",
+      "explanation": "3/2 × 2/3 = 6/6 = 1."
+    },
+    {
+      "id": "mixed-03", "unit": "mixed", "type": "fill",
+      "prompt": "2 1/2 × 1 1/5 = ?",
+      "answer": ["3"],
+      "hint": "2 1/2 = 5/2 and 1 1/5 = 6/5.",
+      "explanation": "5/2 × 6/5 = 30/10 = 3."
+    },
+    {
+      "id": "mixed-04", "unit": "mixed", "type": "fill",
+      "prompt": "3 1/3 ÷ 2/3 = ?",
+      "answer": ["5"],
+      "hint": "3 1/3 = 10/3. Then keep, change, flip.",
+      "explanation": "10/3 × 3/2 = 30/6 = 5."
+    },
+    {
+      "id": "mixed-05", "unit": "mixed", "type": "mc",
+      "prompt": "1 3/4 × 2 = ?",
+      "choices": ["3 1/2", "2 3/4", "2 3/8", "3 3/4"], "answer": 0,
+      "hint": "1 3/4 = 7/4.",
+      "explanation": "7/4 × 2 = 14/4 = 7/2 = 3 1/2."
+    },
+    {
+      "id": "mixed-06", "unit": "mixed", "type": "fill",
+      "prompt": "4 1/2 ÷ 1 1/2 = ?",
+      "answer": ["3"],
+      "hint": "4 1/2 = 9/2 and 1 1/2 = 3/2.",
+      "explanation": "9/2 × 2/3 = 18/6 = 3."
+    },
+    {
+      "id": "mixed-07", "unit": "mixed", "type": "fill",
+      "prompt": "2 2/3 ÷ 4 = ?",
+      "answer": ["2/3"], "placeholder": "Simplest form, like 3/4",
+      "hint": "2 2/3 = 8/3. Dividing by 4 is multiplying by 1/4.",
+      "explanation": "8/3 × 1/4 = 8/12 = 2/3."
+    },
+    {
+      "id": "mixed-08", "unit": "mixed", "type": "fill",
+      "prompt": "1 1/4 × 1 1/3 = ?",
+      "answer": ["5/3", "1 2/3"], "display": "5/3 (or 1 2/3)",
+      "placeholder": "Like 5/4 or 1 1/4",
+      "hint": "1 1/4 = 5/4 and 1 1/3 = 4/3.",
+      "explanation": "5/4 × 4/3 = 20/12 = 5/3, which is 1 2/3."
+    },
+
+    {
+      "id": "word-01", "unit": "word", "type": "fill",
+      "prompt": "A recipe needs 3/4 cup of sugar. You're making half the recipe. How many cups of sugar do you need?",
+      "answer": ["3/8"], "placeholder": "Simplest form, like 3/4",
+      "hint": "Half of 3/4 means 1/2 × 3/4.",
+      "explanation": "1/2 × 3/4 = 3/8 cup."
+    },
+    {
+      "id": "word-02", "unit": "word", "type": "fill",
+      "prompt": "You have 3 pizzas. Each person eats 3/4 of a pizza. How many people can you feed?",
+      "answer": ["4"],
+      "hint": "How many 3/4s fit into 3? That's 3 ÷ 3/4.",
+      "explanation": "3 ÷ 3/4 = 3 × 4/3 = 4 people."
+    },
+    {
+      "id": "word-03", "unit": "word", "type": "mc",
+      "prompt": "A ribbon is 5/6 of a meter long. You cut it into pieces that are each 1/12 of a meter. How many pieces do you get?",
+      "choices": ["10", "5/72", "6", "12"], "answer": 0,
+      "hint": "How many 1/12s fit into 5/6? Divide.",
+      "explanation": "5/6 ÷ 1/12 = 5/6 × 12 = 60/6 = 10 pieces."
+    },
+    {
+      "id": "word-04", "unit": "word", "type": "fill",
+      "prompt": "A trail is 2 1/2 miles long. You've walked 2/5 of it. How many miles have you walked?",
+      "answer": ["1"],
+      "hint": "2/5 of 2 1/2 means 2/5 × 5/2.",
+      "explanation": "2/5 × 5/2 = 10/10 = 1 mile."
+    },
+    {
+      "id": "word-05", "unit": "word", "type": "fill",
+      "prompt": "There are 24 students in a class, and 2/3 of them ride the bus. How many students ride the bus?",
+      "answer": ["16"],
+      "hint": "Find 1/3 of 24 first.",
+      "explanation": "1/3 of 24 is 8, so 2/3 is 16 students."
+    },
+    {
+      "id": "word-06", "unit": "word", "type": "mc",
+      "prompt": "A board is 7 1/2 feet long. You cut it into 3 equal pieces. How long is each piece?",
+      "choices": ["2 1/2 feet", "22 1/2 feet", "2 1/6 feet", "4 1/2 feet"], "answer": 0,
+      "hint": "7 1/2 = 15/2. Divide by 3.",
+      "explanation": "15/2 ÷ 3 = 15/2 × 1/3 = 15/6 = 5/2 = 2 1/2 feet."
+    },
+    {
+      "id": "word-07", "unit": "word", "type": "fill",
+      "prompt": "You have 1 1/2 cups of juice and pour 1/4 cup into each glass. How many glasses can you fill?",
+      "answer": ["6"],
+      "hint": "How many 1/4s are in 1 1/2?",
+      "explanation": "3/2 ÷ 1/4 = 3/2 × 4 = 12/2 = 6 glasses."
+    },
+    {
+      "id": "word-08", "unit": "word", "type": "mc",
+      "prompt": "Which question would you answer by working out 2 ÷ 1/3?",
+      "choices": [
+        "How many 1/3-cup scoops are in 2 cups of flour?",
+        "What is one third of 2 cups of flour?",
+        "You have 2 cups of flour and add 1/3 cup more. How much do you have?",
+        "You use 1/3 cup from 2 cups. How much is left?"
+      ], "answer": 0,
+      "hint": "Division asks “how many groups of this size fit?”",
+      "explanation": "“How many 1/3s fit in 2?” is 2 ÷ 1/3 = 6. One third <i>of</i> 2 would be 1/3 × 2."
+    }
+  ]
+}
