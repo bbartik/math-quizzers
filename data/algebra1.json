@@ -1,0 +1,511 @@
+{
+  "id": "algebra1",
+  "title": "Algebra I",
+  "units": [
+    { "id": "expr", "name": "Expressions & Order of Operations" },
+    { "id": "eq", "name": "Solving Equations" },
+    { "id": "ineq", "name": "Inequalities" },
+    { "id": "lin", "name": "Linear Functions & Slope" },
+    { "id": "sys", "name": "Systems of Equations" },
+    { "id": "poly", "name": "Exponents & Polynomials" },
+    { "id": "fact", "name": "Factoring & Quadratics" }
+  ],
+  "questions": [
+    {
+      "id": "expr-01", "unit": "expr", "type": "mc",
+      "prompt": "Evaluate: 3 + 4 × 2",
+      "choices": ["14", "11", "10", "24"], "answer": 1,
+      "hint": "Multiply before you add.",
+      "explanation": "4 × 2 = 8 first, then 3 + 8 = 11."
+    },
+    {
+      "id": "expr-02", "unit": "expr", "type": "fill",
+      "prompt": "Evaluate: 2(5 − 3)² + 1",
+      "answer": ["9"], "inputmode": "numeric",
+      "hint": "Parentheses first, then the exponent.",
+      "explanation": "5 − 3 = 2, 2² = 4, 2 × 4 = 8, 8 + 1 = 9."
+    },
+    {
+      "id": "expr-03", "unit": "expr", "type": "mc",
+      "prompt": "Simplify: 4x + 3 − 2x + 5",
+      "choices": ["2x + 8", "6x + 8", "2x + 2", "10x"], "answer": 0,
+      "hint": "Combine the x terms, then combine the plain numbers.",
+      "explanation": "4x − 2x = 2x and 3 + 5 = 8, so 2x + 8."
+    },
+    {
+      "id": "expr-04", "unit": "expr", "type": "fill",
+      "prompt": "Evaluate 5a − 2b when a = 3 and b = 4.",
+      "answer": ["7"],
+      "hint": "Replace a with 3 and b with 4.",
+      "explanation": "5(3) − 2(4) = 15 − 8 = 7."
+    },
+    {
+      "id": "expr-05", "unit": "expr", "type": "mc",
+      "prompt": "Use the distributive property: 3(x + 4) = ?",
+      "choices": ["3x + 12", "3x + 4", "x + 12", "7x"], "answer": 0,
+      "hint": "Multiply 3 by <i>each</i> term inside the parentheses.",
+      "explanation": "3 · x + 3 · 4 = 3x + 12."
+    },
+    {
+      "id": "expr-06", "unit": "expr", "type": "fill",
+      "prompt": "Simplify: −2(x − 6)",
+      "answer": ["-2x+12", "12-2x"], "display": "−2x + 12",
+      "placeholder": "Example: 3x+5",
+      "hint": "−2 times −6 is positive.",
+      "explanation": "−2 · x = −2x and −2 · (−6) = +12, so −2x + 12."
+    },
+    {
+      "id": "expr-07", "unit": "expr", "type": "mc",
+      "prompt": "Which expression means “7 less than twice a number n”?",
+      "choices": ["2n − 7", "7 − 2n", "2(n − 7)", "2 + n − 7"], "answer": 0,
+      "hint": "“Twice a number” is 2n. “7 less than” means subtract 7 from it.",
+      "explanation": "Start with 2n, then take away 7: 2n − 7."
+    },
+    {
+      "id": "expr-08", "unit": "expr", "type": "fill",
+      "prompt": "Evaluate: 18 ÷ 3 × 2",
+      "answer": ["12"], "inputmode": "numeric",
+      "hint": "Multiplication and division go left to right.",
+      "explanation": "18 ÷ 3 = 6, then 6 × 2 = 12."
+    },
+    {
+      "id": "expr-09", "unit": "expr", "type": "mc",
+      "prompt": "Simplify: 3(2x − 1) + 4x",
+      "choices": ["10x − 3", "10x − 1", "6x + 3", "10x + 3"], "answer": 0,
+      "hint": "Distribute first, then combine like terms.",
+      "explanation": "3(2x − 1) = 6x − 3. Then 6x + 4x = 10x, giving 10x − 3."
+    },
+    {
+      "id": "expr-10", "unit": "expr", "type": "fill",
+      "prompt": "Evaluate x² − 3x when x = −2.",
+      "answer": ["10"],
+      "hint": "(−2)² is positive, and −3 × −2 is positive too.",
+      "explanation": "(−2)² = 4 and −3(−2) = 6, so 4 + 6 = 10."
+    },
+
+    {
+      "id": "eq-01", "unit": "eq", "type": "fill",
+      "prompt": "Solve for x: x + 9 = 4",
+      "answer": ["-5"],
+      "hint": "Subtract 9 from both sides.",
+      "explanation": "x = 4 − 9 = −5."
+    },
+    {
+      "id": "eq-02", "unit": "eq", "type": "fill",
+      "prompt": "Solve for x: 3x = 27",
+      "answer": ["9"], "inputmode": "numeric",
+      "hint": "Divide both sides by 3.",
+      "explanation": "x = 27 ÷ 3 = 9."
+    },
+    {
+      "id": "eq-03", "unit": "eq", "type": "mc",
+      "prompt": "Solve for x: 2x + 5 = 17",
+      "choices": ["6", "11", "8.5", "12"], "answer": 0,
+      "hint": "Undo the +5 first, then undo the ×2.",
+      "explanation": "2x = 12, so x = 6."
+    },
+    {
+      "id": "eq-04", "unit": "eq", "type": "fill",
+      "prompt": "Solve for x: x/4 − 3 = 2",
+      "answer": ["20"], "inputmode": "numeric",
+      "hint": "Add 3 to both sides, then multiply by 4.",
+      "explanation": "x/4 = 5, so x = 5 × 4 = 20."
+    },
+    {
+      "id": "eq-05", "unit": "eq", "type": "mc",
+      "prompt": "Solve for x: 5x − 7 = 3x + 9",
+      "choices": ["8", "1", "2", "−8"], "answer": 0,
+      "hint": "Get all the x terms on one side first.",
+      "explanation": "Subtract 3x: 2x − 7 = 9. Add 7: 2x = 16. Divide: x = 8."
+    },
+    {
+      "id": "eq-06", "unit": "eq", "type": "fill",
+      "prompt": "Solve for x: 4(x − 2) = 20",
+      "answer": ["7"], "inputmode": "numeric",
+      "hint": "You can divide both sides by 4 first.",
+      "explanation": "x − 2 = 5, so x = 7."
+    },
+    {
+      "id": "eq-07", "unit": "eq", "type": "mc",
+      "prompt": "Solve for x: 3(x + 1) − 2 = 2x + 6",
+      "choices": ["5", "7", "3", "−5"], "answer": 0,
+      "hint": "Distribute, then simplify the left side.",
+      "explanation": "3x + 3 − 2 = 2x + 6 → 3x + 1 = 2x + 6 → x = 5."
+    },
+    {
+      "id": "eq-08", "unit": "eq", "type": "fill",
+      "prompt": "Solve for x: (2/3)x = 8",
+      "answer": ["12"], "inputmode": "numeric",
+      "hint": "Multiply both sides by 3/2.",
+      "explanation": "x = 8 × 3/2 = 12."
+    },
+    {
+      "id": "eq-09", "unit": "eq", "type": "mc",
+      "prompt": "Which equation has <b>no solution</b>?",
+      "choices": ["2x + 3 = 2x + 5", "2x + 3 = 2(x + 1.5)", "x + 3 = 2x + 3", "3x = 0"], "answer": 0,
+      "hint": "Try subtracting 2x from both sides of each one.",
+      "explanation": "2x + 3 = 2x + 5 becomes 3 = 5, which is never true. (The second one is true for every x.)"
+    },
+    {
+      "id": "eq-10", "unit": "eq", "type": "fill",
+      "prompt": "Solve for x: 0.5x + 1.5 = 4",
+      "answer": ["5"],
+      "hint": "Subtract 1.5, then divide by 0.5.",
+      "explanation": "0.5x = 2.5, so x = 5."
+    },
+    {
+      "id": "eq-11", "unit": "eq", "type": "mc",
+      "prompt": "A phone plan costs $20 per month plus $5 per GB of data. This month's bill is $45. How many GB were used?",
+      "choices": ["5", "9", "13", "4"], "answer": 0,
+      "hint": "Write 20 + 5g = 45.",
+      "explanation": "5g = 25, so g = 5 GB."
+    },
+    {
+      "id": "eq-12", "unit": "eq", "type": "fill",
+      "prompt": "Solve for x: −3x + 4 = 19",
+      "answer": ["-5"],
+      "hint": "Subtract 4, then divide by −3.",
+      "explanation": "−3x = 15, so x = −5."
+    },
+
+    {
+      "id": "ineq-01", "unit": "ineq", "type": "mc",
+      "prompt": "Solve: x − 4 > 6",
+      "choices": ["x > 10", "x > 2", "x < 10", "x ≥ 10"], "answer": 0,
+      "hint": "Add 4 to both sides.",
+      "explanation": "x > 6 + 4, so x > 10."
+    },
+    {
+      "id": "ineq-02", "unit": "ineq", "type": "fill",
+      "prompt": "Solve: 3x ≤ 12",
+      "answer": ["x<=4", "4>=x"], "display": "x ≤ 4",
+      "placeholder": "Example: x<=7  (or use the ≤ button)",
+      "hint": "Divide both sides by 3. Dividing by a positive number keeps the sign the same.",
+      "explanation": "x ≤ 12 ÷ 3, so x ≤ 4."
+    },
+    {
+      "id": "ineq-03", "unit": "ineq", "type": "mc",
+      "prompt": "Solve: −2x < 8",
+      "choices": ["x > −4", "x < −4", "x > 4", "x < 4"], "answer": 0,
+      "hint": "When you divide by a negative number, flip the inequality sign!",
+      "explanation": "Divide by −2 and flip: x > −4."
+    },
+    {
+      "id": "ineq-04", "unit": "ineq", "type": "mc",
+      "prompt": "Which number is a solution of 2x + 1 ≥ 7?",
+      "choices": ["3", "2", "0", "−3"], "answer": 0,
+      "hint": "Solve it first, or plug each choice in.",
+      "explanation": "2x ≥ 6 so x ≥ 3. Only 3 works."
+    },
+    {
+      "id": "ineq-05", "unit": "ineq", "type": "fill",
+      "prompt": "Solve: 5 − x > 2",
+      "answer": ["x<3", "3>x"], "display": "x < 3",
+      "placeholder": "Example: x>7",
+      "hint": "Subtract 5, then divide by −1 (and flip the sign).",
+      "explanation": "−x > −3. Dividing by −1 flips it: x < 3."
+    },
+    {
+      "id": "ineq-06", "unit": "ineq", "type": "mc",
+      "prompt": "Which inequality does this number line show?",
+      "figure": { "type": "numberline", "min": -5, "max": 5, "point": 2, "open": true, "dir": "left" },
+      "choices": ["x < 2", "x ≤ 2", "x > 2", "x ≥ 2"], "answer": 0,
+      "hint": "An open circle means the number itself is <i>not</i> included.",
+      "explanation": "Open circle at 2 and shading to the left means all numbers less than 2: x < 2."
+    },
+    {
+      "id": "ineq-07", "unit": "ineq", "type": "mc",
+      "prompt": "Which inequality does this number line show?",
+      "figure": { "type": "numberline", "min": -5, "max": 5, "point": -1, "open": false, "dir": "right" },
+      "choices": ["x ≥ −1", "x > −1", "x ≤ −1", "x < −1"], "answer": 0,
+      "hint": "A filled-in circle means the number <i>is</i> included.",
+      "explanation": "Closed circle at −1 and shading to the right: x ≥ −1."
+    },
+    {
+      "id": "ineq-08", "unit": "ineq", "type": "mc",
+      "prompt": "You have $50 and movie tickets cost $8 each. Which inequality shows how many tickets t you can buy?",
+      "choices": ["8t ≤ 50", "8t ≥ 50", "t + 8 ≤ 50", "50t ≤ 8"], "answer": 0,
+      "hint": "The total cost of t tickets is 8t, and it can't be more than 50.",
+      "explanation": "Cost = 8t, and you can spend at most $50, so 8t ≤ 50."
+    },
+    {
+      "id": "ineq-09", "unit": "ineq", "type": "fill",
+      "prompt": "Solve: 4x − 3 ≥ 9",
+      "answer": ["x>=3", "3<=x"], "display": "x ≥ 3",
+      "placeholder": "Example: x>=7  (or use the ≥ button)",
+      "hint": "Add 3, then divide by 4.",
+      "explanation": "4x ≥ 12, so x ≥ 3."
+    },
+
+    {
+      "id": "lin-01", "unit": "lin", "type": "mc",
+      "prompt": "What is the slope of the line through (1, 2) and (3, 8)?",
+      "choices": ["3", "1/3", "6", "−3"], "answer": 0,
+      "hint": "Slope = (change in y) ÷ (change in x).",
+      "explanation": "(8 − 2) ÷ (3 − 1) = 6 ÷ 2 = 3."
+    },
+    {
+      "id": "lin-02", "unit": "lin", "type": "fill",
+      "prompt": "What is the slope of y = −4x + 7?",
+      "answer": ["-4"],
+      "hint": "In y = mx + b, the slope is m.",
+      "explanation": "The number in front of x is −4."
+    },
+    {
+      "id": "lin-03", "unit": "lin", "type": "fill",
+      "prompt": "What is the y-intercept of y = 2x − 5?",
+      "answer": ["-5", "(0,-5)"],
+      "hint": "In y = mx + b, the y-intercept is b.",
+      "explanation": "b = −5, so the line crosses the y-axis at (0, −5)."
+    },
+    {
+      "id": "lin-04", "unit": "lin", "type": "mc",
+      "prompt": "Which equation has a slope of 3 and a y-intercept of −2?",
+      "choices": ["y = 3x − 2", "y = −2x + 3", "y = 3x + 2", "y = −3x − 2"], "answer": 0,
+      "hint": "Plug into y = mx + b.",
+      "explanation": "m = 3 and b = −2 gives y = 3x − 2."
+    },
+    {
+      "id": "lin-05", "unit": "lin", "type": "fill",
+      "prompt": "If f(x) = 2x + 3, what is f(4)?",
+      "answer": ["11"], "inputmode": "numeric",
+      "hint": "Replace x with 4.",
+      "explanation": "f(4) = 2(4) + 3 = 11."
+    },
+    {
+      "id": "lin-06", "unit": "lin", "type": "mc",
+      "prompt": "What is the slope of a horizontal line?",
+      "choices": ["0", "Undefined", "1", "−1"], "answer": 0,
+      "hint": "On a horizontal line, y never changes.",
+      "explanation": "The rise is always 0, so the slope is 0. (Vertical lines have undefined slope.)"
+    },
+    {
+      "id": "lin-07", "unit": "lin", "type": "fill",
+      "prompt": "What is the slope of the line through (−2, 5) and (2, −3)?",
+      "answer": ["-2"],
+      "hint": "Be careful subtracting negatives: 2 − (−2) = 4.",
+      "explanation": "(−3 − 5) ÷ (2 − (−2)) = −8 ÷ 4 = −2."
+    },
+    {
+      "id": "lin-08", "unit": "lin", "type": "mc",
+      "prompt": "Which point is on the line y = 2x + 1?",
+      "choices": ["(3, 7)", "(2, 4)", "(0, 2)", "(1, 1)"], "answer": 0,
+      "hint": "Plug in the x-value and see if you get the y-value.",
+      "explanation": "2(3) + 1 = 7, so (3, 7) is on the line."
+    },
+    {
+      "id": "lin-09", "unit": "lin", "type": "mc",
+      "prompt": "Which line is <b>parallel</b> to y = 5x − 1?",
+      "choices": ["y = 5x + 3", "y = −5x − 1", "y = (1/5)x − 1", "y = −(1/5)x + 3"], "answer": 0,
+      "hint": "Parallel lines have the same slope.",
+      "explanation": "y = 5x + 3 has the same slope, 5, but a different intercept."
+    },
+    {
+      "id": "lin-10", "unit": "lin", "type": "fill",
+      "prompt": "A taxi charges $3 plus $2 per mile, so the cost is y = 2x + 3. How many dollars does an 8-mile ride cost?",
+      "answer": ["19"], "inputmode": "numeric",
+      "hint": "Let x = 8.",
+      "explanation": "2(8) + 3 = 16 + 3 = 19 dollars."
+    },
+    {
+      "id": "lin-11", "unit": "lin", "type": "mc",
+      "prompt": "Which equation matches this table?",
+      "figure": { "type": "table", "rows": [["x", "0", "1", "2", "3"], ["y", "4", "7", "10", "13"]], "header": "col" },
+      "choices": ["y = 3x + 4", "y = 4x + 3", "y = x + 4", "y = 3x + 7"], "answer": 0,
+      "hint": "How much does y go up each time x goes up by 1? What is y when x = 0?",
+      "explanation": "y goes up by 3 each step (slope 3) and y = 4 when x = 0, so y = 3x + 4."
+    },
+
+    {
+      "id": "sys-01", "unit": "sys", "type": "mc",
+      "prompt": "What is the solution of the system?<br>y = x + 1<br>y = −x + 5",
+      "choices": ["(2, 3)", "(3, 2)", "(1, 2)", "(2, 5)"], "answer": 0,
+      "hint": "Set the two right sides equal: x + 1 = −x + 5.",
+      "explanation": "2x = 4 so x = 2, and y = 2 + 1 = 3. The solution is (2, 3)."
+    },
+    {
+      "id": "sys-02", "unit": "sys", "type": "fill",
+      "prompt": "Solve the system and give <b>x</b>:<br>x + y = 10<br>x − y = 4",
+      "answer": ["7"], "inputmode": "numeric",
+      "hint": "Add the two equations together — y cancels out.",
+      "explanation": "2x = 14, so x = 7 (and y = 3)."
+    },
+    {
+      "id": "sys-03", "unit": "sys", "type": "fill",
+      "prompt": "Solve the system and give <b>y</b>:<br>y = 2x<br>x + y = 12",
+      "answer": ["8"], "inputmode": "numeric",
+      "hint": "Substitute 2x for y in the second equation.",
+      "explanation": "x + 2x = 12 → 3x = 12 → x = 4, so y = 2(4) = 8."
+    },
+    {
+      "id": "sys-04", "unit": "sys", "type": "mc",
+      "prompt": "How many solutions does this system have?<br>y = 2x + 1<br>y = 2x − 3",
+      "choices": ["None", "Exactly one", "Exactly two", "Infinitely many"], "answer": 0,
+      "hint": "Compare the slopes and the y-intercepts.",
+      "explanation": "Same slope, different intercepts → parallel lines that never cross, so no solution."
+    },
+    {
+      "id": "sys-05", "unit": "sys", "type": "mc",
+      "prompt": "Which point solves both equations?<br>2x + y = 7<br>x − y = 2",
+      "choices": ["(3, 1)", "(2, 3)", "(1, 3)", "(3, −1)"], "answer": 0,
+      "hint": "Add the equations to eliminate y.",
+      "explanation": "3x = 9 so x = 3, then 3 − y = 2 so y = 1. (2, 3) works in the first equation but not the second."
+    },
+    {
+      "id": "sys-06", "unit": "sys", "type": "fill",
+      "prompt": "Adult tickets cost $8 and child tickets cost $5. A family buys 10 tickets for $65. How many <b>adult</b> tickets did they buy?",
+      "answer": ["5"], "inputmode": "numeric",
+      "hint": "a + c = 10 and 8a + 5c = 65.",
+      "explanation": "c = 10 − a, so 8a + 5(10 − a) = 65 → 3a + 50 = 65 → a = 5."
+    },
+    {
+      "id": "sys-07", "unit": "sys", "type": "mc",
+      "prompt": "Which system has <b>infinitely many</b> solutions?",
+      "choices": [
+        "y = 3x + 2 and 2y = 6x + 4",
+        "y = 3x + 2 and y = 3x − 2",
+        "y = 3x + 2 and y = −3x + 2",
+        "y = 3x + 2 and y = 2x + 3"
+      ], "answer": 0,
+      "hint": "Try dividing the second equation by 2.",
+      "explanation": "2y = 6x + 4 is the same as y = 3x + 2 — it's the same line, so every point on it works."
+    },
+
+    {
+      "id": "poly-01", "unit": "poly", "type": "mc",
+      "prompt": "Simplify: x³ · x⁴",
+      "choices": ["x⁷", "x¹²", "2x⁷", "x"], "answer": 0,
+      "hint": "When you multiply with the same base, add the exponents.",
+      "explanation": "x³ · x⁴ = x³⁺⁴ = x⁷."
+    },
+    {
+      "id": "poly-02", "unit": "poly", "type": "fill",
+      "prompt": "Evaluate: 2⁵",
+      "answer": ["32"], "inputmode": "numeric",
+      "hint": "2 × 2 × 2 × 2 × 2",
+      "explanation": "2 × 2 × 2 × 2 × 2 = 32."
+    },
+    {
+      "id": "poly-03", "unit": "poly", "type": "mc",
+      "prompt": "Simplify: (x²)³",
+      "choices": ["x⁶", "x⁵", "x⁸", "3x²"], "answer": 0,
+      "hint": "A power of a power: multiply the exponents.",
+      "explanation": "(x²)³ = x²·³ = x⁶."
+    },
+    {
+      "id": "poly-04", "unit": "poly", "type": "fill",
+      "prompt": "Evaluate: 5⁰",
+      "answer": ["1"], "inputmode": "numeric",
+      "hint": "Any nonzero number to the zero power is…",
+      "explanation": "Any nonzero number raised to the 0 power equals 1."
+    },
+    {
+      "id": "poly-05", "unit": "poly", "type": "mc",
+      "prompt": "Simplify: x⁸ ÷ x²",
+      "choices": ["x⁶", "x⁴", "x¹⁰", "6x"], "answer": 0,
+      "hint": "When you divide with the same base, subtract the exponents.",
+      "explanation": "x⁸⁻² = x⁶."
+    },
+    {
+      "id": "poly-06", "unit": "poly", "type": "mc",
+      "prompt": "Add: (3x² + 2x − 1) + (x² − 5x + 4)",
+      "choices": ["4x² − 3x + 3", "4x² + 7x + 3", "3x² − 3x + 3", "4x² − 3x − 5"], "answer": 0,
+      "hint": "Combine x² terms, then x terms, then numbers.",
+      "explanation": "3x² + x² = 4x², 2x − 5x = −3x, −1 + 4 = 3."
+    },
+    {
+      "id": "poly-07", "unit": "poly", "type": "mc",
+      "prompt": "Multiply: (x + 3)(x + 2)",
+      "choices": ["x² + 5x + 6", "x² + 6x + 5", "x² + 6", "2x + 5"], "answer": 0,
+      "hint": "Use FOIL: First, Outer, Inner, Last.",
+      "explanation": "x² + 2x + 3x + 6 = x² + 5x + 6."
+    },
+    {
+      "id": "poly-08", "unit": "poly", "type": "fill",
+      "prompt": "Evaluate 2⁻³ (a fraction or decimal is fine).",
+      "answer": ["1/8", "0.125"], "display": "1/8",
+      "hint": "A negative exponent means “one over”: 2⁻³ = 1 / 2³.",
+      "explanation": "2⁻³ = 1 / 2³ = 1/8."
+    },
+    {
+      "id": "poly-09", "unit": "poly", "type": "mc",
+      "prompt": "What is the degree of 4x³ − 2x² + 7?",
+      "choices": ["3", "4", "2", "7"], "answer": 0,
+      "hint": "The degree is the highest exponent.",
+      "explanation": "The highest power of x is x³, so the degree is 3."
+    },
+    {
+      "id": "poly-10", "unit": "poly", "type": "fill",
+      "prompt": "Simplify: (2x)³",
+      "answer": ["8x^3"], "display": "8x³",
+      "placeholder": "Use ³ button or type 8x^3",
+      "hint": "Cube both the 2 and the x.",
+      "explanation": "(2x)³ = 2³ · x³ = 8x³."
+    },
+
+    {
+      "id": "fact-01", "unit": "fact", "type": "mc",
+      "prompt": "What is the greatest common factor (GCF) of 6x² and 9x?",
+      "choices": ["3x", "3", "6x", "18x²"], "answer": 0,
+      "hint": "Find the GCF of the numbers and of the x parts separately.",
+      "explanation": "GCF of 6 and 9 is 3; both have at least one x. So 3x."
+    },
+    {
+      "id": "fact-02", "unit": "fact", "type": "mc",
+      "prompt": "Factor: x² + 7x + 12",
+      "choices": ["(x + 3)(x + 4)", "(x + 2)(x + 6)", "(x + 1)(x + 12)", "(x − 3)(x − 4)"], "answer": 0,
+      "hint": "Find two numbers that multiply to 12 and add to 7.",
+      "explanation": "3 × 4 = 12 and 3 + 4 = 7, so (x + 3)(x + 4)."
+    },
+    {
+      "id": "fact-03", "unit": "fact", "type": "mc",
+      "prompt": "Factor: x² − 9",
+      "choices": ["(x + 3)(x − 3)", "(x − 3)²", "(x + 9)(x − 1)", "(x − 9)(x + 1)"], "answer": 0,
+      "hint": "This is a difference of squares: a² − b² = (a + b)(a − b).",
+      "explanation": "x² − 3² = (x + 3)(x − 3)."
+    },
+    {
+      "id": "fact-04", "unit": "fact", "type": "fill",
+      "prompt": "Solve (x − 5)(x + 2) = 0. What is the <b>positive</b> solution?",
+      "answer": ["5"], "inputmode": "numeric",
+      "hint": "If a product is 0, one of the factors must be 0.",
+      "explanation": "x − 5 = 0 gives x = 5 (the other solution is x = −2)."
+    },
+    {
+      "id": "fact-05", "unit": "fact", "type": "mc",
+      "prompt": "Solve: x² = 49",
+      "choices": ["x = 7 or x = −7", "x = 7 only", "x = 24.5", "x = 49"], "answer": 0,
+      "hint": "What numbers squared give 49? Don't forget negatives.",
+      "explanation": "7² = 49 and (−7)² = 49, so x = ±7."
+    },
+    {
+      "id": "fact-06", "unit": "fact", "type": "fill",
+      "prompt": "Factor out the GCF: 4x + 8",
+      "answer": ["4(x+2)"], "display": "4(x + 2)",
+      "placeholder": "Example: 3(x+5)",
+      "hint": "What is the biggest number that divides both 4 and 8?",
+      "explanation": "Both terms share a factor of 4: 4(x + 2)."
+    },
+    {
+      "id": "fact-07", "unit": "fact", "type": "mc",
+      "prompt": "Factor: x² − 5x + 6",
+      "choices": ["(x − 2)(x − 3)", "(x + 2)(x + 3)", "(x − 1)(x − 6)", "(x + 1)(x − 6)"], "answer": 0,
+      "hint": "Two numbers that multiply to +6 and add to −5.",
+      "explanation": "−2 × −3 = 6 and −2 + (−3) = −5, so (x − 2)(x − 3)."
+    },
+    {
+      "id": "fact-08", "unit": "fact", "type": "fill",
+      "prompt": "Solve x² − 6x + 8 = 0. What is the <b>smaller</b> solution?",
+      "answer": ["2"], "inputmode": "numeric",
+      "hint": "Factor first: two numbers that multiply to 8 and add to −6.",
+      "explanation": "(x − 2)(x − 4) = 0, so x = 2 or x = 4. The smaller one is 2."
+    },
+    {
+      "id": "fact-09", "unit": "fact", "type": "mc",
+      "prompt": "Which way does the graph of y = −x² + 4 open?",
+      "choices": ["Down", "Up", "Left", "Right"], "answer": 0,
+      "hint": "Look at the sign in front of x².",
+      "explanation": "A negative x² term makes the parabola open downward (like a frown)."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "id": "algebra1",
+    "title": "Algebra I",
+    "emoji": "🧮",
+    "description": "Expressions, equations, inequalities, lines, systems, exponents and factoring.",
+    "file": "data/algebra1.json",
+    "available": true
+  },
+  {
+    "id": "geometry",
+    "title": "Geometry",
+    "emoji": "📐",
+    "description": "Angles, triangles, area and volume.",
+    "file": "data/geometry.json",
+    "available": false
+  }
+]
