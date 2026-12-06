@@ -160,3 +160,8 @@ select { font: inherit; padding: 8px 12px; border-radius: 10px; border: 2px soli
   .card { padding: 20px; }
   .prompt { font-size: 1.15rem; }
 }
+
+/* stacked fractions */
+.frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.1; margin: 0 2px; font-size: 0.9em; }
+.frac .num { border-bottom: 2px solid currentColor; padding: 0 3px; }
+.frac .den { padding: 0 3px; }

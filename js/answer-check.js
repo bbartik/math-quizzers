@@ -10,6 +10,9 @@
     s = s.replace(/≤|=</g, "<=").replace(/≥|=>/g, ">=");
     // superscript runs -> ^digits  (x² -> x^2, 2⁻³ -> 2^-3)
     s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, (m) => "^" + [...m].map((c) => SUPERSCRIPTS[c]).join(""));
+    s = s.replace(/\s*⁄\s*/g, "/");          // fraction slash
+    // mixed numbers: "2 1/2" -> "2&1/2" (before spaces are stripped)
+    s = s.replace(/^([-+]?\d+)\s+(\d+)\s*\/\s*(\d+)$/, "$1&$2/$3");
     s = s.replace(/[\s*·×]/g, "");           // spaces and multiplication signs
     s = s.replace(/^\+/, "");
     return s;
@@ -18,6 +21,11 @@
   // Parse "5", "-2.5", "3/4", "-1/8", ".5" into a number; otherwise null.
   function toNumber(s) {
     if (/^[-+]?(\d+\.?\d*|\.\d+)$/.test(s)) return parseFloat(s);
+    const mixed = s.match(/^([-+]?)(\d+)&(\d+)\/(\d+)$/);
+    if (mixed) {
+      if (+mixed[4] === 0) return null;
+      return (mixed[1] === "-" ? -1 : 1) * (+mixed[2] + +mixed[3] / +mixed[4]);
+    }
     const m = s.match(/^([-+]?)(\d+\.?\d*|\.\d+)\/(\d+\.?\d*|\.\d+)$/);
     if (m) {
       const den = parseFloat(m[3]);
@@ -33,7 +41,9 @@
     return m ? m[1] : s;
   }
 
-  function isCorrect(input, accepted) {
+  // exact = true: only the listed forms count (e.g. "simplest form" questions,
+  // so 6/16 is not accepted for 3/8).
+  function isCorrect(input, accepted, exact = false) {
     const given = normalize(input);
     if (!given) return false;
     const candidates = [given, stripVariable(given)];
@@ -42,7 +52,7 @@
       const wantNum = toNumber(want);
       for (const g of candidates) {
         if (g === want) return true;
-        if (wantNum !== null) {
+        if (!exact && wantNum !== null) {
           const gNum = toNumber(g);
           if (gNum !== null && Math.abs(gNum - wantNum) < 1e-9) return true;
         }

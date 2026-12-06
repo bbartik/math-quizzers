@@ -24,11 +24,21 @@ const cases = [
   ["(0, −5)", ["-5", "(0,-5)"], true],
   ["", ["5"], false],
   ["abc", ["5"], false],
+  // mixed numbers and simplest-form (exact) mode
+  ["1 1/8", ["9/8"], true],
+  ["1  1 / 8", ["1 1/8"], true],
+  ["11/8", ["1 1/8"], false],
+  ["-2 1/2", ["-5/2"], true],
+  ["6/16", ["3/8"], true],
+  ["6/16", ["3/8"], false, true],
+  ["3/8", ["3/8"], true, true],
+  ["1 1/8", ["9/8", "1 1/8"], true, true],
+  ["x = 3/8", ["3/8"], true, true],
 ];
 
 let fail = 0;
-for (const [input, accepted, want] of cases) {
-  const got = isCorrect(input, accepted);
+for (const [input, accepted, want, exact = false] of cases) {
+  const got = isCorrect(input, accepted, exact);
   if (got !== want) { fail++; console.log(`FAIL  ${JSON.stringify(input)} vs ${JSON.stringify(accepted)}: got ${got}`); }
 }
 
@@ -37,8 +47,10 @@ const topics = JSON.parse(fs.readFileSync(path.join(root, "data/topics.json"), "
 for (const t of topics.filter((t) => t.available)) {
   const bank = JSON.parse(fs.readFileSync(path.join(root, t.file), "utf8"));
   for (const q of bank.questions.filter((q) => q.type === "fill")) {
-    for (const a of q.answer.concat(q.display ? [q.display] : [])) {
-      if (!isCorrect(a, q.answer)) { fail++; console.log(`FAIL  ${q.id}: "${a}" does not match its own answers`); }
+    const exact = q.simplest ?? !!bank.simplest;
+    const display = q.display && !q.display.includes("(or") ? [q.display] : [];
+    for (const a of q.answer.concat(display)) {
+      if (!isCorrect(a, q.answer, exact)) { fail++; console.log(`FAIL  ${q.id}: "${a}" does not match its own answers`); }
     }
   }
 }

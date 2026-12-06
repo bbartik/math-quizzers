@@ -2,7 +2,12 @@
 
 A small, no-build practice quiz site for middle-school math. It's plain HTML/CSS/JS, so it runs on GitHub Pages as is.
 
-**First subject: Algebra I.** It has 68 questions across 7 units, mixing multiple choice with fill-in-the-blank.
+Two subjects so far, each mixing multiple choice with fill-in-the-blank:
+
+- **Algebra I:** 68 questions across 7 units
+- **Fractions:** 34 questions on multiplying and dividing (Multiplying, Dividing, Mixed Numbers, Word Problems). Fractions display stacked, and fill-in answers must be in simplest form. Mixed numbers such as `1 1/8` work. An answer that's the right amount but not simplified gets a "So close!" nudge.
+
+### Algebra I units
 
 | Unit | Questions |
 |---|---|
@@ -34,7 +39,7 @@ python3 -m http.server
 Go to Settings → Pages, choose **Deploy from a branch**, then `main` / `(root)`. The site will be at `https://bbartik.github.io/math-quizzers/`.
 
 ## Adding questions
-Edit `data/algebra1.json`. Every question needs an `id`, `unit`, `type`, `prompt` and `answer`.
+Edit `data/algebra1.json` or `data/fractions.json`. Every question needs an `id`, `unit`, `type`, `prompt` and `answer`.
 
 ```jsonc
 // multiple choice: answer is the index of the correct choice (choices get shuffled at runtime)
@@ -48,7 +53,12 @@ Edit `data/algebra1.json`. Every question needs an `id`, `unit`, `type`, `prompt
   "hint": "Divide by 2.", "explanation": "x = 9 ÷ 2 = 4.5" }
 ```
 
-Optional fields:
+Bank-level options (top of the JSON file):
+- `prettyFractions: true`: show a/b as stacked fractions
+- `simplest: true`: fill-in answers must match a listed form exactly, so 6/16 isn't accepted for 3/8. A single question can override this with its own `simplest`.
+- `keys`: the symbol keypad buttons for this subject, e.g. `["/", "−"]`
+
+Optional fields on a question:
 - `figure`: either a number line `{ "type": "numberline", "point": 2, "open": true, "dir": "left" }` or a table `{ "type": "table", "rows": [[...],[...]], "header": "col" }`
 - `placeholder`: example text shown in the answer box
 - `inputmode`: set to `"numeric"` to bring up a number pad on phones. Only use it when the answer is a positive number, because the pad has no minus key.

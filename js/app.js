@@ -174,7 +174,7 @@ function showQuestion() {
     `<span>Question ${qz.i + 1} of ${qz.questions.length}</span><span class="tag">${unit ? unit.name : ""}</span>`));
 
   const card = el("section", { class: "card question" });
-  card.appendChild(el("div", { class: "prompt" }, q.prompt));
+  card.appendChild(el("div", { class: "prompt" }, fmt(q.prompt)));
   const fig = renderFigure(q.figure);
   if (fig) card.appendChild(fig);
 
@@ -183,14 +183,15 @@ function showQuestion() {
     qz.i + 1 < qz.questions.length ? "Next question →" : "See my score →");
   next.addEventListener("click", () => { qz.i++; qz.i < qz.questions.length ? showQuestion() : showResults(); });
 
-  function finish(ok, correctText) {
+  function finish(ok, correctText, note = "") {
     answered = true;
     if (ok) qz.correct++;
     else qz.missed.push({ q, correctText });
     feedback.className = "feedback " + (ok ? "good" : "bad");
-    feedback.innerHTML = `<strong>${ok ? pick(["Nice!", "Correct!", "You got it!", "Great work!"]) : "Not quite."}</strong>
-      ${ok ? "" : `<div>Answer: <b>${correctText}</b></div>`}
-      ${q.explanation ? `<div class="explain">${q.explanation}</div>` : ""}`;
+    feedback.innerHTML = `<strong>${ok ? pick(["Nice!", "Correct!", "You got it!", "Great work!"]) : note ? "So close!" : "Not quite."}</strong>
+      ${note ? `<div>${note}</div>` : ""}
+      ${ok ? "" : `<div>Answer: <b>${fmt(correctText)}</b></div>`}
+      ${q.explanation ? `<div class="explain">${fmt(q.explanation)}</div>` : ""}`;
     hintBtn.classList.add("hidden");
     next.classList.remove("hidden");
     next.focus();
@@ -200,7 +201,7 @@ function showQuestion() {
     const list = el("div", { class: "choices" });
     q.choices.forEach((c, idx) => {
       const b = el("button", { class: "choice", type: "button" },
-        `<span class="letter">${"ABCD"[idx] || idx + 1}</span><span>${c}</span>`);
+        `<span class="letter">${"ABCD"[idx] || idx + 1}</span><span>${fmt(c)}</span>`);
       b.addEventListener("click", () => {
         if (answered) return;
         const ok = idx === q.answer;
@@ -222,7 +223,7 @@ function showQuestion() {
     form.appendChild(el("button", { class: "btn primary", type: "submit" }, "Check"));
 
     const keys = el("div", { class: "keys" });
-    ["−", "≤", "≥", "²", "³", "/", "(", ")", "x"].forEach((k) => {
+    (state.bank.keys || ["−", "≤", "≥", "²", "³", "/", "(", ")", "x"]).forEach((k) => {
       keys.appendChild(el("button", { type: "button", class: "key", onclick: () => {
         const s = input.selectionStart ?? input.value.length, e = input.selectionEnd ?? s;
         input.value = input.value.slice(0, s) + k + input.value.slice(e);
@@ -233,12 +234,15 @@ function showQuestion() {
     form.addEventListener("submit", (ev) => {
       ev.preventDefault();
       if (answered || !input.value.trim()) return;
-      const ok = AnswerCheck.isCorrect(input.value, q.answer);
+      const simplest = q.simplest ?? !!state.bank.simplest;
+      const ok = AnswerCheck.isCorrect(input.value, q.answer, simplest);
       input.disabled = true;
       input.classList.add(ok ? "right" : "wrong");
       form.querySelector("button[type=submit]").disabled = true;
       keys.querySelectorAll("button").forEach((b) => (b.disabled = true));
-      finish(ok, q.display || q.answer[0]);
+      const unsimplified = !ok && simplest && AnswerCheck.isCorrect(input.value, q.answer, false);
+      finish(ok, q.display || q.answer[0],
+        unsimplified ? "That's the right amount, but it isn't in simplest form yet." : "");
     });
     card.appendChild(form);
     card.appendChild(keys);
@@ -246,7 +250,7 @@ function showQuestion() {
   }
 
   const hintBtn = el("button", { class: "link hint" + (q.hint ? "" : " hidden"), type: "button" }, "💡 Show a hint");
-  hintBtn.addEventListener("click", () => { hintBtn.outerHTML = `<div class="hint-text">💡 ${q.hint}</div>`; });
+  hintBtn.addEventListener("click", () => { hintBtn.outerHTML = `<div class="hint-text">💡 ${fmt(q.hint)}</div>`; });
   card.appendChild(hintBtn);
   card.appendChild(feedback);
   card.appendChild(next);
@@ -268,6 +272,13 @@ function confirmQuit() {
 
 function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 
+// Banks with "prettyFractions": true show a/b as a stacked fraction.
+function fmt(text) {
+  if (text == null || !state.bank || !state.bank.prettyFractions) return text;
+  return String(text).replace(/(\d+)\/(\d+)/g,
+    '<span class="frac"><span class="num">$1</span><span class="den">$2</span></span>');
+}
+
 function showResults() {
   const qz = state.quiz;
   const total = qz.questions.length;
@@ -285,9 +296,9 @@ function showResults() {
     card.appendChild(el("h2", {}, "Let's review"));
     const list = el("ol", { class: "review" });
     for (const m of qz.missed) {
-      list.appendChild(el("li", {}, `<div class="r-q">${m.q.prompt}</div>
-        <div class="r-a">Answer: <b>${m.correctText}</b></div>
-        ${m.q.explanation ? `<div class="explain">${m.q.explanation}</div>` : ""}`));
+      list.appendChild(el("li", {}, `<div class="r-q">${fmt(m.q.prompt)}</div>
+        <div class="r-a">Answer: <b>${fmt(m.correctText)}</b></div>
+        ${m.q.explanation ? `<div class="explain">${fmt(m.q.explanation)}</div>` : ""}`));
     }
     card.appendChild(list);
   }
